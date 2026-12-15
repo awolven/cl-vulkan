@@ -252,6 +252,7 @@
 	   #:check-vk-result
 	   #:allocator
 	   #:mmap-buffer
+	   #:upload-memory-block
 	   #:window-frame-data
 	   #:window-registry
 	   #:vulkan-module

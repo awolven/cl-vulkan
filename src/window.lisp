@@ -58,14 +58,14 @@
 (defmethod clim:handle-event :before ((window vulkan-window-mixin) (event clui::window-close-event-mixin))
   (setf (window-initialized? window) nil))
 
-(defmethod clui::destroy-window ((window vulkan-window-mixin))
+(defmethod clui::destroy-window :before ((window vulkan-window-mixin))
   (destroy-os-window window))
 
 (defmethod destroy-os-window ((window vulkan-window-mixin))
   (let* ((dpy (clui:window-display window))
 	 (device (default-logical-device dpy))
 	 (vkinstance *vulkan-instance*))
-    (vkDeviceWaitIdle (h device))
+    (device-wait-idle device)
     (destroy-swapchain (swapchain window))
     (vkDestroySurfaceKHR (h vkinstance) (h (render-surface window)) (h (allocator device)))))
 

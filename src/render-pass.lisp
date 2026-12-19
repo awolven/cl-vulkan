@@ -113,8 +113,8 @@
 					 (depth-reference-count (length depth-attachment-references))
 					 (p-depth-attachment-refs (foreign-alloc '(:struct VkAttachmentReference) :count depth-reference-count)))
 				    (push p-depth-attachment-refs pointers)
-				    (loop for reference in depth-attachment-references
-					  do (let ((p-depth-attachment-ref (mem-aptr p-depth-attachment-refs '(:struct VkAttachmentReference) i)))
+				    (loop for reference in depth-attachment-references for j from 0
+					  do (let ((p-depth-attachment-ref (mem-aptr p-depth-attachment-refs '(:struct VkAttachmentReference) j)))
 					       (zero-struct p-depth-attachment-ref '(:struct VkAttachmentReference))
 					       (with-foreign-slots ((%vk::attachment %vk::layout)
 								    p-depth-attachment-ref
